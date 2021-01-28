@@ -1,27 +1,34 @@
-Welcome to the Paint wiki!
+<!DOCTYPE html>
 
+<html> 
+ <head>
+    <title>Processing.JS inside Webpages: Template</title> 
+</head>
+ <body>
+    <p align="center"> 
+	<!--This draws the Canvas on the webpage -->
+      <canvas id="mycanvas"></canvas> 
+    </p>
+ </body>
+ 
+ <!-- Run all the JavaScript  -->
+ <!-- Include the processing.js library -->
 
-
-
-
-
-
-
+ <script src="https://cdn.jsdelivr.net/processing.js/1.4.8/processing.min.js"></script> 
+ 
+ <script>
+    var sketchProc = function(processingInstance) {
+     with (processingInstance) {
+        size(1500, 725); 
+        frameRate(30);
+        
+        // ProgramCodeGoesHere
 
 var a = 0;
 var b = 0;
 var c = 0;
 var circlesize = 10;
-var star = getImage("cute/Star");
-var winston = getImage("creatures/Winston");
-var heart = getImage("cute/Heart");
-var bush = getImage("cute/TreeShort");
-var boy = getImage("cute/CharacterBoy");
-var girl = getImage("cute/CharacterPinkGirl");
-var gem = getImage("cute/GemBlue");
-var gemorange = getImage("cute/GemOrange");
-var rock = getImage("cute/Rock");
-var chest = getImage("cute/ChestClosed");
+
 var whattool = 0;
 var dropdown = 0;
 var cheststamp = 0;
@@ -38,7 +45,7 @@ var rockstamp = 0;
 
 
 
-var draw = function () {
+var  mousePressed  = function () {
     
 //color buttons
     fill(0, 0, 0);
@@ -110,60 +117,60 @@ var draw = function () {
 noStroke();
 
 //code to make the color, eraser, and size changer buttons work
-    if (mouseIsPressed && mouseX>0 && mouseX<10 && mouseY>0 && mouseY<10) {
+    if (mousePressed && mouseX>0 && mouseX<10 && mouseY>0 && mouseY<10) {
         a = 0;
         b = 0;
         c = 0;
     }
     
-    if (mouseIsPressed && mouseX>0 && mouseX<10 && mouseY>10 && mouseY<20) {
+    if (mousePressed && mouseX>0 && mouseX<10 && mouseY>10 && mouseY<20) {
         a = 255;
         b = 0;
         c = 0;
     }
 
-    if (mouseIsPressed && mouseX>0 && mouseX<10 && mouseY>20 && mouseY<30) {
+    if (mousePressed && mouseX>0 && mouseX<10 && mouseY>20 && mouseY<30) {
         a = 213;
         b = 0;
         c = 255;
     }
     
-    if (mouseIsPressed && mouseX>0 && mouseX<10 && mouseY>30 && mouseY<40) {
+    if (mousePressed && mouseX>0 && mouseX<10 && mouseY>30 && mouseY<40) {
         a = 0;
         b = 0;
         c = 255;
     }
     
-    if (mouseIsPressed && mouseX>0 && mouseX<10 && mouseY>40 && mouseY<50) {
+    if (mousePressed && mouseX>0 && mouseX<10 && mouseY>40 && mouseY<50) {
         a = 0;
         b = 247;
         c = 255;
     }
     
-    if (mouseIsPressed && mouseX>0 && mouseX<10 && mouseY>50 && mouseY<60) {
+    if (mousePressed && mouseX>0 && mouseX<10 && mouseY>50 && mouseY<60) {
         a = 13;
         b = 255;
         c = 0;
     }
     
-    if (mouseIsPressed && mouseX>0 && mouseX<10 && mouseY>60 && mouseY<70) {
+    if (mousePressed && mouseX>0 && mouseX<10 && mouseY>60 && mouseY<70) {
         a = 255;
         b = 234;
         c = 0;
     }
     
-    if (mouseIsPressed && mouseX>0 && mouseX<10 && mouseY>110 && mouseY<120) {
+    if (mousePressed && mouseX>0 && mouseX<10 && mouseY>110 && mouseY<120) {
         a = 255;
         b = 255;
         c = 255;
         whattool = 0;
     }
     
-    if (mouseIsPressed && mouseX>0 && mouseX<10 && mouseY>80 && mouseY<90) {
+    if (mousePressed && mouseX>0 && mouseX<10 && mouseY>80 && mouseY<90) {
         circlesize = circlesize + 1;
     }
     
-    if (mouseIsPressed && mouseX>0 && mouseX<10 && mouseY<105 && mouseY>95) {
+    if (mousePressed && mouseX>0 && mouseX<10 && mouseY<105 && mouseY>95) {
         circlesize = circlesize - 1;
     }
     
@@ -171,252 +178,34 @@ noStroke();
         circlesize = 1;
     }
     
-    if (mouseIsPressed && mouseX>0 && mouseX<10 && mouseY<105 && mouseY>95) {
+    if (mousePressed && mouseX>0 && mouseX<10 && mouseY<105 && mouseY>95) {
         circlesize = circlesize - 1;
     }
-
- 
-//code to make the dropdown box for the stamps
-    if (mouseIsPressed && mouseX>0 && mouseX<10 && mouseY<250 && mouseY>240 && dropdown === 0) {
-        dropdown = 1;
-    }
-
-    if (dropdown === 1) {
-        fill(189, 189, 189);
-        rect(0,239,10,150);
-        fill(0, 0, 0);
-        triangle(5,375,0,385,10,385);
-        image(boy,0,250,10,20);
-        image(girl,0,265,10,20);
-        image(star,0,280,10,20);
-        image(heart,0,295,10,20);
-        image(bush,0,310,10,20);
-        image(gem,0,325,10,20);
-        image(gemorange,0,340,10,20);
-        image(rock,0,355,10,20);
-        image(chest,1,237,8,15);
-    }
-
-    if (mouseIsPressed && mouseX>0 && mouseX<10 && mouseY>375 && mouseY<385 && dropdown === 1) {
-        dropdown = 0;
-    }
-    
-    if (dropdown === 0) {
-        fill(255, 255, 255);
-        rect(0,239,10,150);
-        fill(0, 0, 0);
-        triangle(5,250,0,240,10,240);
-    }
-    
-    
-    
-//code to make the chest stamp work    
-    if (dropdown === 1 && mouseX>0 && mouseX<10 && mouseY>237 && mouseY<252 && mouseIsPressed) {
-        boystamp = 0;
-        cheststamp = 1;
-        girlstamp = 0;
-        starstamp = 0;
-        heartstamp = 0;
-        bushstamp = 0;
-        gemstamp = 0;
-        gemorangestamp = 0;
-        rockstamp = 0;
-        whattool = 1;
-    }
-    
-    if (cheststamp === 1 && mouseIsPressed && mouseX>10 && whattool ===1) {
-        whattool = 1;
-        image(chest,mouseX - circlesize/2,mouseY-circlesize/2,circlesize,circlesize);
-    }
-
-
-//code to make the boy stamp work
-    if (dropdown === 1 && mouseX>0 && mouseX<10 && mouseY>250 &mouseY<265 && mouseIsPressed) {
-        boystamp = 1;
-        cheststamp = 0;
-        girlstamp = 0;
-        starstamp = 0;
-        heartstamp = 0;
-        bushstamp = 0;
-        gemstamp = 0;
-        gemorangestamp = 0;
-        rockstamp = 0;
-        whattool = 1;
-    }
-    
-    if (boystamp === 1 && mouseIsPressed && mouseX>10 && whattool ===1) {
-        whattool = 1;
-        image(boy,mouseX - circlesize/2,mouseY-circlesize,circlesize,2*circlesize);
-    }
-
-
-//code to make the girl stamp work
-    if(dropdown === 1 && mouseX>0 &&mouseX<10 && mouseY>265 && mouseY<280 && mouseIsPressed) {
-        boystamp = 0;
-        cheststamp = 0;
-        girlstamp = 1;
-        starstamp = 0;
-        heartstamp = 0;
-        bushstamp = 0;
-        gemstamp = 0;
-        gemorangestamp = 0;
-        rockstamp = 0;
-        whattool = 1;
-    }
-    
-    if (girlstamp === 1 && mouseIsPressed && mouseX>10 && whattool ===1) {
-        whattool = 1;
-        image(girl,mouseX - circlesize/2,mouseY - circlesize,circlesize,2*circlesize);
-    }
-    
-
-//code to make the star stamp work
-    if(dropdown === 1 && mouseX>0 &&mouseX<10 && mouseY>280 && mouseY<295 && mouseIsPressed) {
-        boystamp = 0;
-        cheststamp = 0;
-        girlstamp = 0;
-        starstamp = 1;
-        heartstamp = 0;
-        bushstamp = 0;
-        gemstamp = 0;
-        gemorangestamp = 0;
-        rockstamp = 0;
-        whattool = 1;
-    }
-    
-    if (starstamp === 1 && mouseIsPressed && mouseX>10 && whattool ===1) {
-        whattool = 1;
-        image(star,mouseX - circlesize/2,mouseY - circlesize,circlesize,2*circlesize);
-    }
-    
-
-//code to make the heart stamp work
-    if(dropdown === 1 && mouseX>0 &&mouseX<10 && mouseY>295 && mouseY<310 && mouseIsPressed) {
-        boystamp = 0;
-        cheststamp = 0;
-        girlstamp = 0;
-        starstamp = 0;
-        heartstamp = 1;
-        bushstamp = 0;
-        gemstamp = 0;
-        gemorangestamp = 0;
-        rockstamp = 0;
-        whattool = 1;
-    }
-    
-    if (heartstamp === 1 && mouseIsPressed && mouseX>10 && whattool ===1) {
-        whattool = 1;
-        image(heart,mouseX - circlesize/2,mouseY-circlesize,circlesize,2*circlesize);
-    }
-
-
-
-//code to make the bush stamp work;
-if(dropdown === 1 && mouseX>0 &&mouseX<10 && mouseY>310 && mouseY<325 && mouseIsPressed) {
-        boystamp = 0;
-        cheststamp = 0;
-        girlstamp = 0;
-        starstamp = 0;
-        heartstamp = 0;
-        bushstamp = 1;
-        gemstamp = 0;
-        gemorangestamp = 0;
-        rockstamp = 0;
-        whattool = 1;
-    }
-    
-    if (bushstamp === 1 && mouseIsPressed && mouseX>10 && whattool ===1) {
-        whattool = 1;
-        image(bush,mouseX - circlesize/2,mouseY - circlesize,circlesize,2*circlesize);
-    }
-
-
-
-//code to make the blue gem stamp work
-if(dropdown === 1 && mouseX>0 &&mouseX<10 && mouseY>325 && mouseY<340 && mouseIsPressed) {
-        boystamp = 0;
-        cheststamp = 0;
-        girlstamp = 0;
-        starstamp = 0;
-        heartstamp = 0;
-        bushstamp = 0;
-        gemstamp = 1;
-        gemorangestamp = 0;
-        rockstamp = 0;
-        whattool = 1;
-    }
-    
-    if (gemstamp === 1 && mouseIsPressed && mouseX>10 && whattool ===1) {
-        whattool = 1;
-        image(gem,mouseX - circlesize/2,mouseY - circlesize,circlesize,2*circlesize);
-    }
-
-
-
-//code to make the orange gem stamp work
-if(dropdown === 1 && mouseX>0 &&mouseX<10 && mouseY>340 && mouseY<355 && mouseIsPressed) {
-        boystamp = 0;
-        cheststamp = 0;
-        girlstamp = 0;
-        starstamp = 0;
-        heartstamp = 0;
-        bushstamp = 0;
-        gemstamp = 0;
-        gemorangestamp = 1;
-        rockstamp = 0;
-        whattool = 1;
-    }
-    
-    if (gemorangestamp === 1 && mouseIsPressed && mouseX>10 && whattool ===1) {
-        whattool = 1;
-        image(gemorange,mouseX - circlesize/2,mouseY - circlesize,circlesize,2*circlesize);
-    }
-
-
-
-//code to make the rock stamp work
-if(dropdown === 1 && mouseX>0 &&mouseX<10 && mouseY>355 && mouseY<370 && mouseIsPressed) {
-        boystamp = 0;
-        cheststamp = 0;
-        girlstamp = 0;
-        starstamp = 0;
-        heartstamp = 0;
-        bushstamp = 0;
-        gemstamp = 0;
-        gemorangestamp = 0;
-        rockstamp = 1;
-        whattool = 1;
-    }
-    
-    if (rockstamp === 1 && mouseIsPressed && mouseX>10 && whattool === 1) {
-        image(rock,mouseX - circlesize/2,mouseY - circlesize,circlesize,2*circlesize);
-    }
-
 
 
 
 //code to make the mouse paint
     fill(a, b, c);
 
-    if (mouseIsPressed && mouseX>10 && mouseY>10 && whattool === 0) {
+    if (mousePressed && mouseX>10 && mouseY>10 && whattool === 0) {
         ellipse(mouseX,mouseY,circlesize,circlesize);
     }
 
 
 
 //code to make the paint brush work
-    if(mouseIsPressed && mouseX>0 &&mouseX<10 && mouseY>130 && mouseY<150) {
+    if(mousePressed && mouseX>0 &&mouseX<10 && mouseY>130 && mouseY<150) {
         whattool = 0;
     }
     
     
     
 //code to make the spray paint work
-    if(mouseIsPressed && mouseX>0 && mouseX<10 && mouseY>155 && mouseY<185) {
+    if(mousePressed && mouseX>0 && mouseX<10 && mouseY>155 && mouseY<185) {
         whattool = 2;
     }
     
-    if(whattool === 2 && mouseIsPressed && mouseX>circlesize) {
+    if(whattool === 2 && mousePressed && mouseX>circlesize) {
         fill(a, b, c);
         ellipse(mouseX,mouseY,circlesize/2,circlesize/2);
         ellipse(mouseX + (random(-circlesize,circlesize)),mouseY + (random(-circlesize,circlesize)), circlesize/2, circlesize/2);
@@ -429,8 +218,19 @@ if(dropdown === 1 && mouseX>0 &&mouseX<10 && mouseY>355 && mouseY<370 && mouseIs
     }
     
 //code to make the reset (bomb) button work
-if (mouseIsPressed && mouseX>0 && mouseX<10 && mouseY>197 && mouseY<210) {
+if (mousePressed && mouseX>0 && mouseX<10 && mouseY>197 && mouseY<210) {
     fill(255, 255, 255);
     rect(-1,-1,401,401);
 }
 };
+
+    }};
+
+    // Get the canvas that Processing-js will use
+    var canvas = document.getElementById("mycanvas"); 
+    // Pass the function sketchProc (defined in myCode.js) to Processing's constructor.
+    var processingInstance = new Processing(canvas, sketchProc); 
+ </script>
+
+</html>
+
